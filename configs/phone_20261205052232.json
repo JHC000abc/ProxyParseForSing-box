@@ -1,0 +1,152 @@
+{
+    "inbounds": [
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "::",
+            "listen_port": 1080,
+            "sniff": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct-out"
+        },
+        {
+            "type": "block",
+            "tag": "block-out"
+        },
+        {
+            "type": "selector",
+            "tag": "PROXY",
+            "outbounds": [
+                "AUTO-US",
+                "direct-out",
+                "block-out",
+                "Los Angeles-144.34.171.49-ebd3c3a832eafd5cd40116b2d8a35803",
+                "Virginia Beach-47.85.173.222-7fdbb8c5495868183b4d9790760028cc",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac"
+            ],
+            "default": "AUTO-US"
+        },
+        {
+            "type": "selector",
+            "tag": "SELECT-US",
+            "outbounds": [
+                "Los Angeles-144.34.171.49-ebd3c3a832eafd5cd40116b2d8a35803",
+                "Virginia Beach-47.85.173.222-7fdbb8c5495868183b4d9790760028cc",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac"
+            ]
+        },
+        {
+            "type": "urltest",
+            "tag": "AUTO-US",
+            "outbounds": [
+                "Los Angeles-144.34.171.49-ebd3c3a832eafd5cd40116b2d8a35803",
+                "Virginia Beach-47.85.173.222-7fdbb8c5495868183b4d9790760028cc",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac"
+            ],
+            "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+            "interval": "10m"
+        },
+        {
+            "type": "vless",
+            "tag": "Los Angeles-144.34.171.49-ebd3c3a832eafd5cd40116b2d8a35803",
+            "server": "144.34.171.49",
+            "server_port": 443,
+            "uuid": "9e8ad642-c786-489a-b9b1-22379821fce8",
+            "transport": {
+                "type": "ws",
+                "path": "/ws-70a22f9c78d4cfa9",
+                "headers": {
+                    "Host": "vpn.pokertool.site"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "vpn.pokertool.site"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Virginia Beach-47.85.173.222-7fdbb8c5495868183b4d9790760028cc",
+            "server": "vps.wannian.fun",
+            "server_port": 8444,
+            "password": "self:x6uDCwbYrdqPUcmotDvuGXOi",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "vps.wannian.fun"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+            "server": "193.188.21.253",
+            "server_port": 14430,
+            "uuid": "57f7772d-f5d6-4d8f-992d-5fa5e0d6da55",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "193.188.21.253"
+                }
+            }
+        },
+        {
+            "type": "vmess",
+            "tag": "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+            "server": "132.145.80.230",
+            "server_port": 80,
+            "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+            "tls": {
+                "enabled": false
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/cctv13.m3u8",
+                "headers": {
+                    "Host": "null"
+                }
+            },
+            "security": "auto"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+            "server": "138.2.73.238",
+            "server_port": 50160,
+            "password": "f87376e17da040ed04c9665ce8972930",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "138.2.73.238"
+            }
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "ip_is_private": true,
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "outbound": "PROXY"
+            }
+        ]
+    }
+}
