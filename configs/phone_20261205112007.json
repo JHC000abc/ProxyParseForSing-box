@@ -1,0 +1,320 @@
+{
+    "inbounds": [
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "::",
+            "listen_port": 1080,
+            "sniff": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct-out"
+        },
+        {
+            "type": "block",
+            "tag": "block-out"
+        },
+        {
+            "type": "selector",
+            "tag": "PROXY",
+            "outbounds": [
+                "AUTO-US",
+                "direct-out",
+                "block-out",
+                "Aachen-176.97.212.38-03d5f252e1888ab4fd50ea07e63703f9",
+                "Barking-51.38.71.147-df8f12d3eb98c7c1aad8040f539738f6",
+                "Singapore-91.192.81.146-eda1828f6260bf066f88594faad07364",
+                "Singapore-156.59.254.158-990d293e20d507c9638c0664b1c54033",
+                "Frankfurt am Main-57.129.41.216-67d61944553c8600c07d90c2510d21f7",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+                "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad",
+                "Fujairah-95.174.68.188-a4c577c0f4963fb808c58c8bb84f7080",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+                "Singapore-172.236.139.236-5382e8b92693ce07c83722a654fdee5c",
+                "Singapore-172.236.139.236-7f8e62314dc47f252aca1abdf3862b21",
+                "Los Angeles-179.254.94.184-3d6b52165fd7e17dc25cc6de95f46fbc",
+                "Taipei-160.187.100.109-1c48caeb9c156aa50d48b6f89bfff774",
+                "Taipei-103.115.108.50-3aac40e4dac80b26ab59f45479b5f620"
+            ],
+            "default": "AUTO-US"
+        },
+        {
+            "type": "selector",
+            "tag": "SELECT-US",
+            "outbounds": [
+                "Aachen-176.97.212.38-03d5f252e1888ab4fd50ea07e63703f9",
+                "Barking-51.38.71.147-df8f12d3eb98c7c1aad8040f539738f6",
+                "Singapore-91.192.81.146-eda1828f6260bf066f88594faad07364",
+                "Singapore-156.59.254.158-990d293e20d507c9638c0664b1c54033",
+                "Frankfurt am Main-57.129.41.216-67d61944553c8600c07d90c2510d21f7",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+                "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad",
+                "Fujairah-95.174.68.188-a4c577c0f4963fb808c58c8bb84f7080",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+                "Singapore-172.236.139.236-5382e8b92693ce07c83722a654fdee5c",
+                "Singapore-172.236.139.236-7f8e62314dc47f252aca1abdf3862b21",
+                "Los Angeles-179.254.94.184-3d6b52165fd7e17dc25cc6de95f46fbc",
+                "Taipei-160.187.100.109-1c48caeb9c156aa50d48b6f89bfff774",
+                "Taipei-103.115.108.50-3aac40e4dac80b26ab59f45479b5f620"
+            ]
+        },
+        {
+            "type": "urltest",
+            "tag": "AUTO-US",
+            "outbounds": [
+                "Aachen-176.97.212.38-03d5f252e1888ab4fd50ea07e63703f9",
+                "Barking-51.38.71.147-df8f12d3eb98c7c1aad8040f539738f6",
+                "Singapore-91.192.81.146-eda1828f6260bf066f88594faad07364",
+                "Singapore-156.59.254.158-990d293e20d507c9638c0664b1c54033",
+                "Frankfurt am Main-57.129.41.216-67d61944553c8600c07d90c2510d21f7",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+                "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad",
+                "Fujairah-95.174.68.188-a4c577c0f4963fb808c58c8bb84f7080",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+                "Singapore-172.236.139.236-5382e8b92693ce07c83722a654fdee5c",
+                "Singapore-172.236.139.236-7f8e62314dc47f252aca1abdf3862b21",
+                "Los Angeles-179.254.94.184-3d6b52165fd7e17dc25cc6de95f46fbc",
+                "Taipei-160.187.100.109-1c48caeb9c156aa50d48b6f89bfff774",
+                "Taipei-103.115.108.50-3aac40e4dac80b26ab59f45479b5f620"
+            ],
+            "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+            "interval": "10m"
+        },
+        {
+            "type": "vless",
+            "tag": "Aachen-176.97.212.38-03d5f252e1888ab4fd50ea07e63703f9",
+            "server": "xray-c02-3pkt1e.cranl.net",
+            "server_port": 443,
+            "uuid": "7c2e9f41-a6d8-4b3e-8f5c-2d19e6a4b370",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "xray-c02-3pkt1e.cranl.net"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "xray-c02-3pkt1e.cranl.net"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Barking-51.38.71.147-df8f12d3eb98c7c1aad8040f539738f6",
+            "server": "194.147.173.117",
+            "server_port": 443,
+            "uuid": "fda89998-7e9a-4494-857a-cd0d00661b58",
+            "transport": {
+                "type": "ws",
+                "path": "/cdn-cgi/ws",
+                "headers": {
+                    "Host": "uk1.connectsuite.org"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "uk1.connectsuite.org"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Singapore-91.192.81.146-eda1828f6260bf066f88594faad07364",
+            "server": "cdn.plumstatic.com",
+            "server_port": 443,
+            "uuid": "c9c0a897-3a9a-461d-9185-50654ed88180",
+            "transport": {
+                "type": "ws",
+                "path": "/ws",
+                "headers": {
+                    "Host": "cdn.plumstatic.com"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "cdn.plumstatic.com"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Singapore-156.59.254.158-990d293e20d507c9638c0664b1c54033",
+            "server": "156.59.254.122",
+            "server_port": 443,
+            "password": "UTMHi2CdZDhmWKEeBcdL9r3q",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "sg.zen.fastline0927.com"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Frankfurt am Main-57.129.41.216-67d61944553c8600c07d90c2510d21f7",
+            "server": "ov-germany1.09vpn.com",
+            "server_port": 80,
+            "uuid": "7d74eae4-8a06-4306-a923-ad686f30bf26",
+            "transport": {
+                "type": "ws",
+                "path": "/vless/",
+                "headers": {
+                    "Host": "OV-Germany1.09vpn.com"
+                }
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+            "server": "193.188.21.253",
+            "server_port": 14430,
+            "uuid": "57f7772d-f5d6-4d8f-992d-5fa5e0d6da55",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "193.188.21.253"
+                }
+            }
+        },
+        {
+            "type": "vmess",
+            "tag": "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+            "server": "132.145.80.230",
+            "server_port": 80,
+            "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+            "tls": {
+                "enabled": false
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/cctv13.m3u8",
+                "headers": {
+                    "Host": "null"
+                }
+            },
+            "security": "auto"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad",
+            "server": "50.7.38.243",
+            "server_port": 443,
+            "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "promo.betust.net"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Fujairah-95.174.68.188-a4c577c0f4963fb808c58c8bb84f7080",
+            "server": "95.174.68.188",
+            "server_port": 14430,
+            "uuid": "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "95.174.68.188"
+                }
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+            "server": "138.2.73.238",
+            "server_port": 50160,
+            "password": "f87376e17da040ed04c9665ce8972930",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "138.2.73.238"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Singapore-172.236.139.236-5382e8b92693ce07c83722a654fdee5c",
+            "server": "37d6e9a8-tpneo0-truoje-1uni.sg7.hyhuawei.com",
+            "server_port": 443,
+            "password": "adbd0a82-3336-11ed-bd7c-f23c913c8d2b",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "37d6e9a8-tpneo0-truoje-1uni.sg7.hyhuawei.com"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Singapore-172.236.139.236-7f8e62314dc47f252aca1abdf3862b21",
+            "server": "390d213c-tmm5c0-ts3rye-mrtr.sg7.hyhuawei.com",
+            "server_port": 443,
+            "password": "28a8a4d0-3e02-11eb-a8bf-f23c91cfbbc9",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "390d213c-tmm5c0-ts3rye-mrtr.sg7.hyhuawei.com"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Los Angeles-179.254.94.184-3d6b52165fd7e17dc25cc6de95f46fbc",
+            "server": "179.254.94.184",
+            "server_port": 8443,
+            "password": "0b396097d052915ef304b40d2bda6a2d",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "179.254.94.184"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Taipei-160.187.100.109-1c48caeb9c156aa50d48b6f89bfff774",
+            "server": "vpn-tw-002.fastervpn.world",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "whatsapp.com"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Taipei-103.115.108.50-3aac40e4dac80b26ab59f45479b5f620",
+            "server": "103.115.109.49",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "https"
+            }
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "ip_is_private": true,
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "outbound": "PROXY"
+            }
+        ]
+    }
+}
