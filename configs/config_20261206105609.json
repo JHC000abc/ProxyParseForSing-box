@@ -1,0 +1,729 @@
+{
+    "inbounds": [
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "::",
+            "listen_port": 1080,
+            "sniff": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct-out"
+        },
+        {
+            "type": "block",
+            "tag": "block-out"
+        },
+        {
+            "type": "selector",
+            "tag": "PROXY",
+            "outbounds": [
+                "AUTO-US",
+                "direct-out",
+                "block-out",
+                "Frankfurt am Main-217.217.222.229-bc11788d11d50b68ca468e907e3cf02d",
+                "Gravelines-51.83.5.95-565238d92d887bedea96744232717698",
+                "Milan-80.174.118.99-101d79863beaee2c3e465ed0fa938e8e",
+                "Milan-80.174.118.78-9b81b001b64eb5a5ef5547d024341332",
+                "Milan-80.174.118.58-dfc7088a932edaadebe65242eb7d9a3f",
+                "Milan-80.174.118.48-d293bb2f88a3e79f1ae768b72ccc131d",
+                "Mumbai-103.111.114.131-aa893ed9c72e62eeed622f70a8ebea1c",
+                "Los Angeles-191.101.44.113-a84fc164b13576802a7d92b89075f317",
+                "Milan-80.174.118.148-4b6303d566bb6debe31fd3316eb848bf",
+                "Gravelines-145.239.69.47-0de1067d3d559edcbb42dd2060b2f7ef",
+                "Frankfurt am Main-31.77.8.4-cf63fdc5b25ca328890bc5ef94fcce1f",
+                "Bangkok-119.10.137.235-ffae3947f72fc794a3c33c5ba2e82b06",
+                "Atlanta-149.40.57.134-c8bd32c655408054444100373ed267c3",
+                "Manchester-141.98.101.181-6965046c1bfa40610ca3146b898ae7cc",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Frankfurt am Main-185.176.204.143-449bfdafe5aca95341759d1b26e2c560",
+                "Atlanta-185.215.132.144-a015c6bd9fefc5b9769cd83312a947d6",
+                "Frankfurt am Main-57.129.41.216-b9ffe3d17e419d01334d7e2f36e517d8",
+                "Ashburn-45.86.51.144-543a22588416ba4998a0b306bdb3c607",
+                "Milan-80.174.118.68-315edce05010b68b5443e497524f4687",
+                "Milan-80.174.118.88-0a81d9fb4f1e0055a3ee102246b4a867",
+                "Milan-80.174.118.151-1b73c6635f7365ae3b3893acb5b7426c",
+                "Milan-80.174.118.38-162a992195b62b9c6169b4261b98003e",
+                "Frankfurt am Main-163.123.193.8-9cd45aa5902933fb12f4731152b679a8",
+                "Miami-66.163.125.120-1a87d67be9bc68cfb03c8b7bea5043ba",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+                "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad",
+                "Newark-193.151.163.139-6b5e068b02b8e8e5d8632fb1555981bd",
+                "Stockholm-138.199.55.243-5182b0642ce33cde8d1f60534bd45400",
+                "Amsterdam-108.181.59.57-100bc450018398df5c754d249a2164cb",
+                "Washington-38.107.226.140-c91e6884d9ff658d2b14d866f4d09b00",
+                "Tokyo-8.216.9.41-184ec26fc6ca4a3bb3b494472d9e0e5c",
+                "Singapore-149.88.106.73-fae4b202f8b48a651ac9f6445273c5a9",
+                "London-38.114.120.221-10f90ac47df6e3cfa2a42b52774fb083",
+                "Fujairah-95.174.68.188-a4c577c0f4963fb808c58c8bb84f7080",
+                "Amsterdam-108.181.58.239-c47197f84fd95b50881b3bb9e558888b",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+                "Paris-38.109.228.110-1a9fd6d9e289b32418624690f9f0312a",
+                "Frankfurt am Main-163.123.193.7-b7e9638c07d6acb6894149d2887f2d4c",
+                "Los Angeles-47.77.191.230-81f73ba9febf753c0d749904da3e8054",
+                "Los Angeles-179.254.94.184-3d6b52165fd7e17dc25cc6de95f46fbc",
+                "Taipei-160.187.100.109-1c48caeb9c156aa50d48b6f89bfff774",
+                "Frankfurt am Main-185.125.50.21-2424b5dd4ac31caf1a4a03b1eb784da9",
+                "Roubaix-79.137.99.183-486ca86f41243ffa33eda9443f6c27a4",
+                "Taipei-103.115.108.50-233290ea340bf1a6a2ffe3ff605a9d75",
+                "Atlanta-172.111.36.123-0301386380eb79e8afc79899a5328d32",
+                "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+                "Manchester-141.98.101.179-c71ca864bcadfb47f4f2620077767215",
+                "Taipei-160.187.100.109-20681ef7a3d63fc8895dee838ed9d7e1",
+                "Tokyo-8.216.18.167-aafbd7e7acbe25570d2638bc65556e18",
+                "San Jose-107.155.57.51-295cd65628d59e419058d91872157ac0"
+            ],
+            "default": "AUTO-US"
+        },
+        {
+            "type": "urltest",
+            "tag": "AUTO-US",
+            "outbounds": [
+                "Frankfurt am Main-217.217.222.229-bc11788d11d50b68ca468e907e3cf02d",
+                "Gravelines-51.83.5.95-565238d92d887bedea96744232717698",
+                "Milan-80.174.118.99-101d79863beaee2c3e465ed0fa938e8e",
+                "Milan-80.174.118.78-9b81b001b64eb5a5ef5547d024341332",
+                "Milan-80.174.118.58-dfc7088a932edaadebe65242eb7d9a3f",
+                "Milan-80.174.118.48-d293bb2f88a3e79f1ae768b72ccc131d",
+                "Mumbai-103.111.114.131-aa893ed9c72e62eeed622f70a8ebea1c",
+                "Los Angeles-191.101.44.113-a84fc164b13576802a7d92b89075f317",
+                "Milan-80.174.118.148-4b6303d566bb6debe31fd3316eb848bf",
+                "Gravelines-145.239.69.47-0de1067d3d559edcbb42dd2060b2f7ef",
+                "Frankfurt am Main-31.77.8.4-cf63fdc5b25ca328890bc5ef94fcce1f",
+                "Bangkok-119.10.137.235-ffae3947f72fc794a3c33c5ba2e82b06",
+                "Atlanta-149.40.57.134-c8bd32c655408054444100373ed267c3",
+                "Manchester-141.98.101.181-6965046c1bfa40610ca3146b898ae7cc",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Frankfurt am Main-185.176.204.143-449bfdafe5aca95341759d1b26e2c560",
+                "Atlanta-185.215.132.144-a015c6bd9fefc5b9769cd83312a947d6",
+                "Frankfurt am Main-57.129.41.216-b9ffe3d17e419d01334d7e2f36e517d8",
+                "Ashburn-45.86.51.144-543a22588416ba4998a0b306bdb3c607",
+                "Milan-80.174.118.68-315edce05010b68b5443e497524f4687",
+                "Milan-80.174.118.88-0a81d9fb4f1e0055a3ee102246b4a867",
+                "Milan-80.174.118.151-1b73c6635f7365ae3b3893acb5b7426c",
+                "Milan-80.174.118.38-162a992195b62b9c6169b4261b98003e",
+                "Frankfurt am Main-163.123.193.8-9cd45aa5902933fb12f4731152b679a8",
+                "Miami-66.163.125.120-1a87d67be9bc68cfb03c8b7bea5043ba",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+                "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad",
+                "Newark-193.151.163.139-6b5e068b02b8e8e5d8632fb1555981bd",
+                "Stockholm-138.199.55.243-5182b0642ce33cde8d1f60534bd45400",
+                "Amsterdam-108.181.59.57-100bc450018398df5c754d249a2164cb",
+                "Washington-38.107.226.140-c91e6884d9ff658d2b14d866f4d09b00",
+                "Tokyo-8.216.9.41-184ec26fc6ca4a3bb3b494472d9e0e5c",
+                "Singapore-149.88.106.73-fae4b202f8b48a651ac9f6445273c5a9",
+                "London-38.114.120.221-10f90ac47df6e3cfa2a42b52774fb083",
+                "Fujairah-95.174.68.188-a4c577c0f4963fb808c58c8bb84f7080",
+                "Amsterdam-108.181.58.239-c47197f84fd95b50881b3bb9e558888b",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+                "Paris-38.109.228.110-1a9fd6d9e289b32418624690f9f0312a",
+                "Frankfurt am Main-163.123.193.7-b7e9638c07d6acb6894149d2887f2d4c",
+                "Los Angeles-47.77.191.230-81f73ba9febf753c0d749904da3e8054",
+                "Los Angeles-179.254.94.184-3d6b52165fd7e17dc25cc6de95f46fbc",
+                "Taipei-160.187.100.109-1c48caeb9c156aa50d48b6f89bfff774",
+                "Frankfurt am Main-185.125.50.21-2424b5dd4ac31caf1a4a03b1eb784da9",
+                "Roubaix-79.137.99.183-486ca86f41243ffa33eda9443f6c27a4",
+                "Taipei-103.115.108.50-233290ea340bf1a6a2ffe3ff605a9d75",
+                "Atlanta-172.111.36.123-0301386380eb79e8afc79899a5328d32",
+                "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+                "Manchester-141.98.101.179-c71ca864bcadfb47f4f2620077767215",
+                "Taipei-160.187.100.109-20681ef7a3d63fc8895dee838ed9d7e1",
+                "Tokyo-8.216.18.167-aafbd7e7acbe25570d2638bc65556e18",
+                "San Jose-107.155.57.51-295cd65628d59e419058d91872157ac0"
+            ],
+            "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+            "interval": "10m"
+        },
+        {
+            "type": "trojan",
+            "tag": "Frankfurt am Main-217.217.222.229-bc11788d11d50b68ca468e907e3cf02d",
+            "server": "sclass-c2.catcat321.com",
+            "server_port": 20003,
+            "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "hk.catxstar.com"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Gravelines-51.83.5.95-565238d92d887bedea96744232717698",
+            "server": "108.158.198.2",
+            "server_port": 443,
+            "uuid": "7a42d986-f0b8-46e7-82cf-9516e168a613",
+            "transport": {
+                "type": "ws",
+                "path": "",
+                "headers": {
+                    "Host": "dkfsoyk9ju2as.cloudfront.net"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "dkfsoyk9ju2as.cloudfront.net"
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.99-101d79863beaee2c3e465ed0fa938e8e",
+            "server": "202.50.253.99",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.78-9b81b001b64eb5a5ef5547d024341332",
+            "server": "202.50.253.81",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.58-dfc7088a932edaadebe65242eb7d9a3f",
+            "server": "202.50.253.63",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.48-d293bb2f88a3e79f1ae768b72ccc131d",
+            "server": "202.50.253.54",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "vless",
+            "tag": "Mumbai-103.111.114.131-aa893ed9c72e62eeed622f70a8ebea1c",
+            "server": "cdn2.plumstatic.com",
+            "server_port": 443,
+            "uuid": "c9c0a897-3a9a-461d-9185-50654ed88180",
+            "transport": {
+                "type": "ws",
+                "path": "/ws",
+                "headers": {
+                    "Host": "cdn2.plumstatic.com"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "cdn2.plumstatic.com"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Los Angeles-191.101.44.113-a84fc164b13576802a7d92b89075f317",
+            "server": "104.21.87.20",
+            "server_port": 2083,
+            "uuid": "47525ee4-b128-444a-bcc6-95917b5e2053",
+            "transport": {
+                "type": "ws",
+                "path": "/connect-a7b2",
+                "headers": {
+                    "Host": "cdn.crackerbinam.org"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "cdn.crackerbinam.org"
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.148-4b6303d566bb6debe31fd3316eb848bf",
+            "server": "202.50.253.18",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "vless",
+            "tag": "Gravelines-145.239.69.47-0de1067d3d559edcbb42dd2060b2f7ef",
+            "server": "99.86.127.15",
+            "server_port": 443,
+            "uuid": "7df34350-ff59-41a2-a5b4-cb6d335f7c0d",
+            "transport": {
+                "type": "ws",
+                "path": "",
+                "headers": {
+                    "Host": "d4afoyczh5tek.cloudfront.net"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "d4afoyczh5tek.cloudfront.net"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Frankfurt am Main-31.77.8.4-cf63fdc5b25ca328890bc5ef94fcce1f",
+            "server": "177.3.221.167",
+            "server_port": 443,
+            "password": "96c05d38-f509-4968-8970-4a11918983ec",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "de-reserv.alderfield.apruxdomain.xyz"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Bangkok-119.10.137.235-ffae3947f72fc794a3c33c5ba2e82b06",
+            "server": "aisplay.ais.co.th",
+            "server_port": 80,
+            "uuid": "c8c991f5-78b3-4224-918c-3b973fc1b42a",
+            "transport": {
+                "type": "ws",
+                "path": "/zaya",
+                "headers": {
+                    "Host": "d18hybc8il36ui.cloudfront.net"
+                }
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Atlanta-149.40.57.134-c8bd32c655408054444100373ed267c3",
+            "server": "149.40.57.134",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Manchester-141.98.101.181-6965046c1bfa40610ca3146b898ae7cc",
+            "server": "141.98.101.181",
+            "server_port": 443,
+            "method": "aes-128-gcm",
+            "password": "shadowsocks"
+        },
+        {
+            "type": "vless",
+            "tag": "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+            "server": "193.188.21.253",
+            "server_port": 14430,
+            "uuid": "57f7772d-f5d6-4d8f-992d-5fa5e0d6da55",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "193.188.21.253"
+                }
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Frankfurt am Main-185.176.204.143-449bfdafe5aca95341759d1b26e2c560",
+            "server": "185.176.204.18",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Atlanta-185.215.132.144-a015c6bd9fefc5b9769cd83312a947d6",
+            "server": "185.215.132.18",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "vless",
+            "tag": "Frankfurt am Main-57.129.41.216-b9ffe3d17e419d01334d7e2f36e517d8",
+            "server": "57.129.41.216",
+            "server_port": 80,
+            "uuid": "18535741-e8b3-4b43-9348-785b55936751",
+            "transport": {
+                "type": "ws",
+                "path": "/vless/",
+                "headers": {
+                    "Host": "OV-Germany1.09vpn.com"
+                }
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Ashburn-45.86.51.144-543a22588416ba4998a0b306bdb3c607",
+            "server": "45.86.51.18",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.68-315edce05010b68b5443e497524f4687",
+            "server": "202.50.253.72",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.88-0a81d9fb4f1e0055a3ee102246b4a867",
+            "server": "202.50.253.90",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.151-1b73c6635f7365ae3b3893acb5b7426c",
+            "server": "202.50.253.27",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Milan-80.174.118.38-162a992195b62b9c6169b4261b98003e",
+            "server": "202.50.253.45",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Frankfurt am Main-163.123.193.8-9cd45aa5902933fb12f4731152b679a8",
+            "server": "47.254.128.109",
+            "server_port": 443,
+            "method": "2022-blake3-chacha20-poly1305",
+            "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Miami-66.163.125.120-1a87d67be9bc68cfb03c8b7bea5043ba",
+            "server": "66.163.125.120",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "vmess",
+            "tag": "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+            "server": "132.145.80.230",
+            "server_port": 80,
+            "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+            "tls": {
+                "enabled": false
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/cctv13.m3u8",
+                "headers": {
+                    "Host": "null"
+                }
+            },
+            "security": "auto"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad",
+            "server": "50.7.38.243",
+            "server_port": 443,
+            "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "promo.betust.net"
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Newark-193.151.163.139-6b5e068b02b8e8e5d8632fb1555981bd",
+            "server": "193.151.163.18",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Stockholm-138.199.55.243-5182b0642ce33cde8d1f60534bd45400",
+            "server": "138.199.55.243",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Amsterdam-108.181.59.57-100bc450018398df5c754d249a2164cb",
+            "server": "108.181.124.226",
+            "server_port": 443,
+            "method": "chacha20-ietf-poly1305",
+            "password": "6daLqV3AjUb3"
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Washington-38.107.226.140-c91e6884d9ff658d2b14d866f4d09b00",
+            "server": "38.107.226.140",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Tokyo-8.216.9.41-184ec26fc6ca4a3bb3b494472d9e0e5c",
+            "server": "8.216.9.41",
+            "server_port": 5555,
+            "method": "aes-256-gcm",
+            "password": "123456"
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Singapore-149.88.106.73-fae4b202f8b48a651ac9f6445273c5a9",
+            "server": "149.88.106.73",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "London-38.114.120.221-10f90ac47df6e3cfa2a42b52774fb083",
+            "server": "38.114.120.221",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "vless",
+            "tag": "Fujairah-95.174.68.188-a4c577c0f4963fb808c58c8bb84f7080",
+            "server": "95.174.68.188",
+            "server_port": 14430,
+            "uuid": "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "95.174.68.188"
+                }
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Amsterdam-108.181.58.239-c47197f84fd95b50881b3bb9e558888b",
+            "server": "108.181.122.170",
+            "server_port": 443,
+            "method": "chacha20-ietf-poly1305",
+            "password": "CJmTCCx7Ltud"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+            "server": "138.2.73.238",
+            "server_port": 50160,
+            "password": "f87376e17da040ed04c9665ce8972930",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "138.2.73.238"
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Paris-38.109.228.110-1a9fd6d9e289b32418624690f9f0312a",
+            "server": "38.109.228.110",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Frankfurt am Main-163.123.193.7-b7e9638c07d6acb6894149d2887f2d4c",
+            "server": "47.91.74.232",
+            "server_port": 443,
+            "method": "2022-blake3-chacha20-poly1305",
+            "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Los Angeles-47.77.191.230-81f73ba9febf753c0d749904da3e8054",
+            "server": "47.254.74.103",
+            "server_port": 443,
+            "method": "aes-256-cfb",
+            "password": "amazonskr05"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Los Angeles-179.254.94.184-3d6b52165fd7e17dc25cc6de95f46fbc",
+            "server": "179.254.94.184",
+            "server_port": 8443,
+            "password": "0b396097d052915ef304b40d2bda6a2d",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "179.254.94.184"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Taipei-160.187.100.109-1c48caeb9c156aa50d48b6f89bfff774",
+            "server": "vpn-tw-002.fastervpn.world",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "whatsapp.com"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Frankfurt am Main-185.125.50.21-2424b5dd4ac31caf1a4a03b1eb784da9",
+            "server": "191.217.215.228",
+            "server_port": 2096,
+            "uuid": "fbe22815-0718-4eae-816f-e91c67d15b54",
+            "transport": {
+                "type": "ws",
+                "path": "/cdn/v3/live",
+                "headers": {
+                    "Host": "st3b6e5.rumedia-cdn.com"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "st3b6e5.rumedia-cdn.com"
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Roubaix-79.137.99.183-486ca86f41243ffa33eda9443f6c27a4",
+            "server": "79.137.99.183",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Taipei-103.115.108.50-233290ea340bf1a6a2ffe3ff605a9d75",
+            "server": "103.115.109.49",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "https%3A"
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Atlanta-172.111.36.123-0301386380eb79e8afc79899a5328d32",
+            "server": "172.111.36.123",
+            "server_port": 19999,
+            "method": "aes-256-gcm",
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+            "server": "172.87.24.53",
+            "server_port": 8443,
+            "password": "fce629d692a7b1ad71a17dae29d8b3c6",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "172.87.24.53"
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Manchester-141.98.101.179-c71ca864bcadfb47f4f2620077767215",
+            "server": "141.98.101.179",
+            "server_port": 443,
+            "method": "aes-128-gcm",
+            "password": "shadowsocks"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Taipei-160.187.100.109-20681ef7a3d63fc8895dee838ed9d7e1",
+            "server": "160.187.100.109",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "vpn-tw-002.fastervpn.world"
+            }
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "Tokyo-8.216.18.167-aafbd7e7acbe25570d2638bc65556e18",
+            "server": "8.216.18.167",
+            "server_port": 5555,
+            "method": "aes-256-gcm",
+            "password": "123456"
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "San Jose-107.155.57.51-295cd65628d59e419058d91872157ac0",
+            "server": "107.155.57.51",
+            "server_port": 8080,
+            "method": "rc4-md5",
+            "password": "14fFPrbezE3HDZzsMOr6"
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "ip_is_private": true,
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "geosite": "cn",
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "geoip": "cn",
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "outbound": "PROXY"
+            }
+        ]
+    },
+    "dns": {
+        "servers": [
+            {
+                "tag": "dns_domestic",
+                "address": "223.5.5.5",
+                "address_strategy": "ipv4_only"
+            },
+            {
+                "tag": "dns_foreign",
+                "address": "8.8.8.8",
+                "address_strategy": "prefer_ipv4"
+            }
+        ],
+        "rules": [
+            {
+                "geosite": "cn",
+                "server": "dns_domestic"
+            },
+            {
+                "outbound": "any",
+                "server": "dns_foreign"
+            }
+        ]
+    }
+}
