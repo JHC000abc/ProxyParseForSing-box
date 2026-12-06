@@ -1,0 +1,193 @@
+{
+    "inbounds": [
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "::",
+            "listen_port": 1080,
+            "sniff": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct-out"
+        },
+        {
+            "type": "block",
+            "tag": "block-out"
+        },
+        {
+            "type": "selector",
+            "tag": "PROXY",
+            "outbounds": [
+                "AUTO-US",
+                "direct-out",
+                "block-out",
+                "Frankfurt am Main-31.77.8.4-6d46aeab75741df07ceacb8053937aee",
+                "London-87.86.94.121-25a5de57d65e6433b18ef8113f604025",
+                "Moscow-103.88.243.142-a494a050814a6d54ba99c0617fcce414",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Falkenstein-49.12.106.247-ec6f5c8d4e0cc6ee67b8db962acd256e",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+                "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0"
+            ],
+            "default": "AUTO-US"
+        },
+        {
+            "type": "selector",
+            "tag": "SELECT-US",
+            "outbounds": [
+                "Frankfurt am Main-31.77.8.4-6d46aeab75741df07ceacb8053937aee",
+                "London-87.86.94.121-25a5de57d65e6433b18ef8113f604025",
+                "Moscow-103.88.243.142-a494a050814a6d54ba99c0617fcce414",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Falkenstein-49.12.106.247-ec6f5c8d4e0cc6ee67b8db962acd256e",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+                "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0"
+            ]
+        },
+        {
+            "type": "urltest",
+            "tag": "AUTO-US",
+            "outbounds": [
+                "Frankfurt am Main-31.77.8.4-6d46aeab75741df07ceacb8053937aee",
+                "London-87.86.94.121-25a5de57d65e6433b18ef8113f604025",
+                "Moscow-103.88.243.142-a494a050814a6d54ba99c0617fcce414",
+                "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+                "Falkenstein-49.12.106.247-ec6f5c8d4e0cc6ee67b8db962acd256e",
+                "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+                "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+                "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0"
+            ],
+            "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+            "interval": "10m"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Frankfurt am Main-31.77.8.4-6d46aeab75741df07ceacb8053937aee",
+            "server": "177.3.221.167",
+            "server_port": 443,
+            "password": "96c05d38-f509-4968-8970-4a11918983ec",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "de-reserv.alderfield.apruxdomain.xyz"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "London-87.86.94.121-25a5de57d65e6433b18ef8113f604025",
+            "server": "87.86.94.121",
+            "server_port": 62315,
+            "password": "GINMlzqF714JjlUQCjeh1i4i",
+            "tls": {
+                "enabled": true,
+                "insecure": true
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Moscow-103.88.243.142-a494a050814a6d54ba99c0617fcce414",
+            "server": "103.88.243.142",
+            "server_port": 11592,
+            "password": "41edb44c8e",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "srv-17e124.21freedom.net"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Helsinki-193.188.21.253-734a8cfd2217d8ae2cbf51e925922eb8",
+            "server": "193.188.21.253",
+            "server_port": 14430,
+            "uuid": "57f7772d-f5d6-4d8f-992d-5fa5e0d6da55",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "193.188.21.253"
+                }
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Falkenstein-49.12.106.247-ec6f5c8d4e0cc6ee67b8db962acd256e",
+            "server": "49.12.106.247",
+            "server_port": 8443,
+            "password": "psTOQC1Rs6ZB2B69qPpZjopKqI_uiy6BA9VLJYHx3bY",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "49.12.106.247"
+            },
+            "obfs": {
+                "type": "salamander",
+                "password": "bGsXvXtL2Zg6qOCqIm1G9-sqr9qOcpsxZdnohYMUJdI"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Kampong Loyang-138.2.73.238-904d78d3b24f91cd8b97ce8456925bac",
+            "server": "138.2.73.238",
+            "server_port": 50160,
+            "password": "f87376e17da040ed04c9665ce8972930",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "138.2.73.238"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+            "server": "172.87.24.53",
+            "server_port": 8443,
+            "password": "fce629d692a7b1ad71a17dae29d8b3c6",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "172.87.24.53"
+            }
+        },
+        {
+            "type": "vmess",
+            "tag": "Seoul-132.145.80.230-81b938bc37dffd5678a227ab3588d0e0",
+            "server": "132.145.80.230",
+            "server_port": 80,
+            "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+            "tls": {
+                "enabled": false
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/cctv13.m3u8",
+                "headers": {
+                    "Host": "null"
+                }
+            },
+            "security": "auto"
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "ip_is_private": true,
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "outbound": "PROXY"
+            }
+        ]
+    }
+}
