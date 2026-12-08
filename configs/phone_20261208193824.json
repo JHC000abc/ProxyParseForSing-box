@@ -1,0 +1,126 @@
+{
+    "inbounds": [
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "::",
+            "listen_port": 1080,
+            "sniff": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct-out"
+        },
+        {
+            "type": "block",
+            "tag": "block-out"
+        },
+        {
+            "type": "selector",
+            "tag": "PROXY",
+            "outbounds": [
+                "AUTO-US",
+                "direct-out",
+                "block-out",
+                "Amsterdam-212.16.78.155-43105c56ef7a38af4ee593dd589843ca",
+                "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+                "Singapore-62.197.156.35-38102b067dfaba71c614308089636631",
+                "Bangkok-157.85.96.181-65762bdbe3fe73b63bff2fa7dc12ac7e"
+            ],
+            "default": "AUTO-US"
+        },
+        {
+            "type": "selector",
+            "tag": "SELECT-US",
+            "outbounds": [
+                "Amsterdam-212.16.78.155-43105c56ef7a38af4ee593dd589843ca",
+                "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+                "Singapore-62.197.156.35-38102b067dfaba71c614308089636631",
+                "Bangkok-157.85.96.181-65762bdbe3fe73b63bff2fa7dc12ac7e"
+            ]
+        },
+        {
+            "type": "urltest",
+            "tag": "AUTO-US",
+            "outbounds": [
+                "Amsterdam-212.16.78.155-43105c56ef7a38af4ee593dd589843ca",
+                "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+                "Singapore-62.197.156.35-38102b067dfaba71c614308089636631",
+                "Bangkok-157.85.96.181-65762bdbe3fe73b63bff2fa7dc12ac7e"
+            ],
+            "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+            "interval": "10m"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Amsterdam-212.16.78.155-43105c56ef7a38af4ee593dd589843ca",
+            "server": "89.40.70.197",
+            "server_port": 443,
+            "password": "a4b069f8-c87a-424a-a196-46743963f06c",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "big2.cf-data-sync.ru"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Los Angeles-172.87.24.53-f2e764aa61267e26a3791af4789b46d7",
+            "server": "172.87.24.53",
+            "server_port": 8443,
+            "password": "fce629d692a7b1ad71a17dae29d8b3c6",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "172.87.24.53"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Singapore-62.197.156.35-38102b067dfaba71c614308089636631",
+            "server": "170.114.45.6",
+            "server_port": 80,
+            "uuid": "674a9b19-5c04-4041-a453-135d41eb8aae",
+            "transport": {
+                "type": "ws",
+                "path": "/@Mr_crazy_Heart_Hacker",
+                "headers": {
+                    "Host": "lk-free.crazyhearthacker.store"
+                }
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Bangkok-157.85.96.181-65762bdbe3fe73b63bff2fa7dc12ac7e",
+            "server": "aisplay.ais.co.th",
+            "server_port": 80,
+            "uuid": "75af387f-99c5-47a8-9f1b-1eb9703a5707",
+            "transport": {
+                "type": "ws",
+                "path": "/pro",
+                "headers": {
+                    "Host": "d3ovxdam53bl8f.cloudfront.net"
+                }
+            }
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "ip_is_private": true,
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "outbound": "PROXY"
+            }
+        ]
+    }
+}
