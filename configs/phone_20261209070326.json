@@ -1,0 +1,135 @@
+{
+    "inbounds": [
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "::",
+            "listen_port": 1080,
+            "sniff": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct-out"
+        },
+        {
+            "type": "block",
+            "tag": "block-out"
+        },
+        {
+            "type": "selector",
+            "tag": "PROXY",
+            "outbounds": [
+                "AUTO-US",
+                "direct-out",
+                "block-out",
+                "Moscow-103.88.243.142-a494a050814a6d54ba99c0617fcce414",
+                "Oude Meer-153.76.190.14-32fbc71dba4e057b8057f861dd9f8bb7",
+                "Santa Clara-216.106.185.141-6344251fdee5b395e009eb6af2f26848",
+                "Seattle-66.94.121.46-6b21155f4d60d4c45bb967473bde7d5e"
+            ],
+            "default": "AUTO-US"
+        },
+        {
+            "type": "selector",
+            "tag": "SELECT-US",
+            "outbounds": [
+                "Moscow-103.88.243.142-a494a050814a6d54ba99c0617fcce414",
+                "Oude Meer-153.76.190.14-32fbc71dba4e057b8057f861dd9f8bb7",
+                "Santa Clara-216.106.185.141-6344251fdee5b395e009eb6af2f26848",
+                "Seattle-66.94.121.46-6b21155f4d60d4c45bb967473bde7d5e"
+            ]
+        },
+        {
+            "type": "urltest",
+            "tag": "AUTO-US",
+            "outbounds": [
+                "Moscow-103.88.243.142-a494a050814a6d54ba99c0617fcce414",
+                "Oude Meer-153.76.190.14-32fbc71dba4e057b8057f861dd9f8bb7",
+                "Santa Clara-216.106.185.141-6344251fdee5b395e009eb6af2f26848",
+                "Seattle-66.94.121.46-6b21155f4d60d4c45bb967473bde7d5e"
+            ],
+            "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+            "interval": "10m"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Moscow-103.88.243.142-a494a050814a6d54ba99c0617fcce414",
+            "server": "103.88.243.142",
+            "server_port": 11592,
+            "password": "41edb44c8e",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "srv-17e124.21freedom.net"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Oude Meer-153.76.190.14-32fbc71dba4e057b8057f861dd9f8bb7",
+            "server": "144.31.174.7",
+            "server_port": 2083,
+            "uuid": "7b8574b6-a770-4977-bf04-4c31177f50f0",
+            "transport": {
+                "type": "ws",
+                "path": "/vless-ws",
+                "headers": {
+                    "Host": "144.31.174.7"
+                }
+            },
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "onecloudstream.com"
+            }
+        },
+        {
+            "type": "vmess",
+            "tag": "Santa Clara-216.106.185.141-6344251fdee5b395e009eb6af2f26848",
+            "server": "avgobeat.org",
+            "server_port": 443,
+            "uuid": "ee716238-0808-4db5-a6be-145dab475114",
+            "tls": {
+                "enabled": true
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/linkvws",
+                "headers": {
+                    "Host": "avgobeat.org"
+                }
+            },
+            "security": "auto"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Seattle-66.94.121.46-6b21155f4d60d4c45bb967473bde7d5e",
+            "server": "66.94.121.46",
+            "server_port": 443,
+            "password": "gf1:gfhysteria2024",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "66.94.121.46"
+            }
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "ip_is_private": true,
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "outbound": "PROXY"
+            }
+        ]
+    }
+}
