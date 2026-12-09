@@ -1,0 +1,130 @@
+{
+    "inbounds": [
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "::",
+            "listen_port": 1080,
+            "sniff": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct-out"
+        },
+        {
+            "type": "block",
+            "tag": "block-out"
+        },
+        {
+            "type": "selector",
+            "tag": "PROXY",
+            "outbounds": [
+                "AUTO-US",
+                "direct-out",
+                "block-out",
+                "Bangkok-157.85.96.37-309c24053041f6ee00749cb083d07f18",
+                "Seattle-169.197.143.11-6344251fdee5b395e009eb6af2f26848",
+                "Seattle-66.94.121.46-6b21155f4d60d4c45bb967473bde7d5e",
+                "Singapore-66.90.116.144-ca03e35effe1fd9d0544bbfbdd9065d4"
+            ],
+            "default": "AUTO-US"
+        },
+        {
+            "type": "selector",
+            "tag": "SELECT-US",
+            "outbounds": [
+                "Bangkok-157.85.96.37-309c24053041f6ee00749cb083d07f18",
+                "Seattle-169.197.143.11-6344251fdee5b395e009eb6af2f26848",
+                "Seattle-66.94.121.46-6b21155f4d60d4c45bb967473bde7d5e",
+                "Singapore-66.90.116.144-ca03e35effe1fd9d0544bbfbdd9065d4"
+            ]
+        },
+        {
+            "type": "urltest",
+            "tag": "AUTO-US",
+            "outbounds": [
+                "Bangkok-157.85.96.37-309c24053041f6ee00749cb083d07f18",
+                "Seattle-169.197.143.11-6344251fdee5b395e009eb6af2f26848",
+                "Seattle-66.94.121.46-6b21155f4d60d4c45bb967473bde7d5e",
+                "Singapore-66.90.116.144-ca03e35effe1fd9d0544bbfbdd9065d4"
+            ],
+            "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+            "interval": "10m"
+        },
+        {
+            "type": "vless",
+            "tag": "Bangkok-157.85.96.37-309c24053041f6ee00749cb083d07f18",
+            "server": "aisplay.ais.co.th",
+            "server_port": 80,
+            "uuid": "1c5c61e1-af38-4424-a445-fe0f607de15c",
+            "transport": {
+                "type": "ws",
+                "path": "/put",
+                "headers": {
+                    "Host": "ds6fb3q8fg3nh.cloudfront.net"
+                }
+            }
+        },
+        {
+            "type": "vmess",
+            "tag": "Seattle-169.197.143.11-6344251fdee5b395e009eb6af2f26848",
+            "server": "avgobeat.org",
+            "server_port": 443,
+            "uuid": "ee716238-0808-4db5-a6be-145dab475114",
+            "tls": {
+                "enabled": true
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/linkvws",
+                "headers": {
+                    "Host": "avgobeat.org"
+                }
+            },
+            "security": "auto"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Seattle-66.94.121.46-6b21155f4d60d4c45bb967473bde7d5e",
+            "server": "66.94.121.46",
+            "server_port": 443,
+            "password": "gf1:gfhysteria2024",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "66.94.121.46"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Singapore-66.90.116.144-ca03e35effe1fd9d0544bbfbdd9065d4",
+            "server": "66.90.116.144",
+            "server_port": 443,
+            "password": "ff7af332-575f-4078-b4cc-0c6945a90fa6",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "app.streamru30.net"
+            }
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "ip_is_private": true,
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "outbound": "PROXY"
+            }
+        ]
+    }
+}
