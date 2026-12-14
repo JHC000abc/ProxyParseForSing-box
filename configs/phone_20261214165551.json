@@ -1,0 +1,403 @@
+{
+    "inbounds": [
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "::",
+            "listen_port": 1080,
+            "sniff": true
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct-out"
+        },
+        {
+            "type": "block",
+            "tag": "block-out"
+        },
+        {
+            "type": "selector",
+            "tag": "PROXY",
+            "outbounds": [
+                "AUTO-US",
+                "direct-out",
+                "block-out",
+                "Osaka-129.225.181.46-0a6f1f5a3400b7aa34d3993fb49b0a98",
+                "Los Angeles-172.87.24.53-8be97df1ec111b9b36853847749844cf",
+                "Seoul-152.70.237.123-937a7dc41b0eeb9fe59583d31569507e",
+                "Taipei-103.115.108.50-ceeccb5834cc41e8476cc3f6e8f5bc5a",
+                "Columbus-3.16.50.88-73ae59d6ffeff4dadce3da311626d273",
+                "Los Angeles-154.9.249.77-4a1b78c78e1cffe4f03de54e508d444c",
+                "Singapore-86.38.247.109-5039f30bd2eae39dc19b63a7b074bbfd",
+                "Kampong Loyang-138.2.73.238-bc2457d4ceca7e845619a69299b32ac2",
+                "Chuncheon-152.67.200.82-8e008ed248d75470fa5dfe554d4c9f57",
+                "Paris-13.36.234.11-bb170704f54aa6d55a35264af6ca1c11",
+                "Frankfurt am Main-201.51.18.145-8292845a1d961e27a66b795b5e09c438",
+                "Taipei-160.187.100.109-045f8e0403a27e0785590170c7ca5fda",
+                "Tokyo-8.211.175.236-9f8c671f3e3f6777aea70cdee827ae18",
+                "Seoul-132.145.80.230-211c4d24e2f3e0f960f70adc08c58638",
+                "Mumbai-13.140.56.100-6a134b594b708c1813fd3eb12b4687d0",
+                "São Paulo-150.230.229.100-3fa5d09646a540f0e93def77d8a58749",
+                "Tokyo-185.184.223.135-dfdbbb2db8f080d51319d1eb8a17684a",
+                "Phoenix-129.146.77.248-1708aea0e9caedf0bbb5c07289d715a0",
+                "Amsterdam-50.7.95.228-98661afc90095e45aa91684ec1c3ec9c",
+                "Fujairah-95.174.68.188-61fe491adf2f148e9c2262eb59b298de",
+                "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad"
+            ],
+            "default": "AUTO-US"
+        },
+        {
+            "type": "selector",
+            "tag": "SELECT-US",
+            "outbounds": [
+                "Osaka-129.225.181.46-0a6f1f5a3400b7aa34d3993fb49b0a98",
+                "Los Angeles-172.87.24.53-8be97df1ec111b9b36853847749844cf",
+                "Seoul-152.70.237.123-937a7dc41b0eeb9fe59583d31569507e",
+                "Taipei-103.115.108.50-ceeccb5834cc41e8476cc3f6e8f5bc5a",
+                "Columbus-3.16.50.88-73ae59d6ffeff4dadce3da311626d273",
+                "Los Angeles-154.9.249.77-4a1b78c78e1cffe4f03de54e508d444c",
+                "Singapore-86.38.247.109-5039f30bd2eae39dc19b63a7b074bbfd",
+                "Kampong Loyang-138.2.73.238-bc2457d4ceca7e845619a69299b32ac2",
+                "Chuncheon-152.67.200.82-8e008ed248d75470fa5dfe554d4c9f57",
+                "Paris-13.36.234.11-bb170704f54aa6d55a35264af6ca1c11",
+                "Frankfurt am Main-201.51.18.145-8292845a1d961e27a66b795b5e09c438",
+                "Taipei-160.187.100.109-045f8e0403a27e0785590170c7ca5fda",
+                "Tokyo-8.211.175.236-9f8c671f3e3f6777aea70cdee827ae18",
+                "Seoul-132.145.80.230-211c4d24e2f3e0f960f70adc08c58638",
+                "Mumbai-13.140.56.100-6a134b594b708c1813fd3eb12b4687d0",
+                "São Paulo-150.230.229.100-3fa5d09646a540f0e93def77d8a58749",
+                "Tokyo-185.184.223.135-dfdbbb2db8f080d51319d1eb8a17684a",
+                "Phoenix-129.146.77.248-1708aea0e9caedf0bbb5c07289d715a0",
+                "Amsterdam-50.7.95.228-98661afc90095e45aa91684ec1c3ec9c",
+                "Fujairah-95.174.68.188-61fe491adf2f148e9c2262eb59b298de",
+                "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad"
+            ]
+        },
+        {
+            "type": "urltest",
+            "tag": "AUTO-US",
+            "outbounds": [
+                "Osaka-129.225.181.46-0a6f1f5a3400b7aa34d3993fb49b0a98",
+                "Los Angeles-172.87.24.53-8be97df1ec111b9b36853847749844cf",
+                "Seoul-152.70.237.123-937a7dc41b0eeb9fe59583d31569507e",
+                "Taipei-103.115.108.50-ceeccb5834cc41e8476cc3f6e8f5bc5a",
+                "Columbus-3.16.50.88-73ae59d6ffeff4dadce3da311626d273",
+                "Los Angeles-154.9.249.77-4a1b78c78e1cffe4f03de54e508d444c",
+                "Singapore-86.38.247.109-5039f30bd2eae39dc19b63a7b074bbfd",
+                "Kampong Loyang-138.2.73.238-bc2457d4ceca7e845619a69299b32ac2",
+                "Chuncheon-152.67.200.82-8e008ed248d75470fa5dfe554d4c9f57",
+                "Paris-13.36.234.11-bb170704f54aa6d55a35264af6ca1c11",
+                "Frankfurt am Main-201.51.18.145-8292845a1d961e27a66b795b5e09c438",
+                "Taipei-160.187.100.109-045f8e0403a27e0785590170c7ca5fda",
+                "Tokyo-8.211.175.236-9f8c671f3e3f6777aea70cdee827ae18",
+                "Seoul-132.145.80.230-211c4d24e2f3e0f960f70adc08c58638",
+                "Mumbai-13.140.56.100-6a134b594b708c1813fd3eb12b4687d0",
+                "São Paulo-150.230.229.100-3fa5d09646a540f0e93def77d8a58749",
+                "Tokyo-185.184.223.135-dfdbbb2db8f080d51319d1eb8a17684a",
+                "Phoenix-129.146.77.248-1708aea0e9caedf0bbb5c07289d715a0",
+                "Amsterdam-50.7.95.228-98661afc90095e45aa91684ec1c3ec9c",
+                "Fujairah-95.174.68.188-61fe491adf2f148e9c2262eb59b298de",
+                "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad"
+            ],
+            "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+            "interval": "10m"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Osaka-129.225.181.46-0a6f1f5a3400b7aa34d3993fb49b0a98",
+            "server": "129.225.181.46",
+            "server_port": 8443,
+            "password": "oracle_hy2_pass_2026",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "bing.com,jp"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Los Angeles-172.87.24.53-8be97df1ec111b9b36853847749844cf",
+            "server": "172.87.24.53",
+            "server_port": 8443,
+            "password": "fce629d692a7b1ad71a17dae29d8b3c6",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "172.87.24.53,us"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Seoul-152.70.237.123-937a7dc41b0eeb9fe59583d31569507e",
+            "server": "152.70.237.123",
+            "server_port": 2053,
+            "password": "maintell",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "152.70.237.123,kr"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Taipei-103.115.108.50-ceeccb5834cc41e8476cc3f6e8f5bc5a",
+            "server": "103.115.109.49",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "https%253a"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Columbus-3.16.50.88-73ae59d6ffeff4dadce3da311626d273",
+            "server": "3.16.50.88",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "3.16.50.88"
+            }
+        },
+        {
+            "type": "vmess",
+            "tag": "Los Angeles-154.9.249.77-4a1b78c78e1cffe4f03de54e508d444c",
+            "server": "154.9.249.77",
+            "server_port": 20244,
+            "uuid": "b085d8e6-42c1-4d24-9d88-f55ec5b68842",
+            "tls": {
+                "enabled": false
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/b085d8e6",
+                "headers": {
+                    "Host": "154.9.249.77"
+                }
+            },
+            "security": "auto"
+        },
+        {
+            "type": "trojan",
+            "tag": "Singapore-86.38.247.109-5039f30bd2eae39dc19b63a7b074bbfd",
+            "server": "86.38.247.109",
+            "server_port": 2087,
+            "password": "sshs8_6481354771",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "ul-singapore1.09vpn.com"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Kampong Loyang-138.2.73.238-bc2457d4ceca7e845619a69299b32ac2",
+            "server": "138.2.73.238",
+            "server_port": 50160,
+            "password": "f87376e17da040ed04c9665ce8972930",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "www.bing.com,sg"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Chuncheon-152.67.200.82-8e008ed248d75470fa5dfe554d4c9f57",
+            "server": "152.67.200.82",
+            "server_port": 50160,
+            "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "google.com"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Paris-13.36.234.11-bb170704f54aa6d55a35264af6ca1c11",
+            "server": "13.36.234.11",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "13.36.234.11"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Frankfurt am Main-201.51.18.145-8292845a1d961e27a66b795b5e09c438",
+            "server": "188.225.83.219",
+            "server_port": 443,
+            "password": "0xJ5rAQVkpnQxcwec26DWh",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "www.godotengine.org"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Taipei-160.187.100.109-045f8e0403a27e0785590170c7ca5fda",
+            "server": "vpn-tw-002.fastervpn.world",
+            "server_port": 443,
+            "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "vpn-tw-002.fastervpn.world"
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Tokyo-8.211.175.236-9f8c671f3e3f6777aea70cdee827ae18",
+            "server": "8.211.175.236",
+            "server_port": 8443,
+            "password": "u63SxILNwtrQZ7Y1ZrFaZfsA",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "8.211.175.236"
+            }
+        },
+        {
+            "type": "vmess",
+            "tag": "Seoul-132.145.80.230-211c4d24e2f3e0f960f70adc08c58638",
+            "server": "132.145.80.230",
+            "server_port": 80,
+            "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+            "tls": {
+                "enabled": false
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/cctv13.m3u8",
+                "headers": {
+                    "Host": "none"
+                }
+            },
+            "security": "auto"
+        },
+        {
+            "type": "vless",
+            "tag": "Mumbai-13.140.56.100-6a134b594b708c1813fd3eb12b4687d0",
+            "server": "13.140.56.100",
+            "server_port": 14430,
+            "uuid": "68512eac-cd53-4de3-8d1e-08f6e04af1a9",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "13.140.56.100"
+                }
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "São Paulo-150.230.229.100-3fa5d09646a540f0e93def77d8a58749",
+            "server": "150.230.229.100",
+            "server_port": 20000,
+            "password": "CyG0RFxMjzs41uQD4OLuHQ==",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "hy2-br2.whuiy.xyz"
+            },
+            "obfs": {
+                "type": "salamander",
+                "password": "CyG0RFxMjzs41uQD4OLuHQ=="
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Tokyo-185.184.223.135-dfdbbb2db8f080d51319d1eb8a17684a",
+            "server": "185.184.223.135",
+            "server_port": 443,
+            "password": "9df5fd4683520f3ca1b87bf140efd3e3",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "bing.com"
+            }
+        },
+        {
+            "type": "vmess",
+            "tag": "Phoenix-129.146.77.248-1708aea0e9caedf0bbb5c07289d715a0",
+            "server": "129.146.77.248",
+            "server_port": 39495,
+            "uuid": "f836c736-87fc-4fde-aabc-00857ecdff3e",
+            "tls": {
+                "enabled": false
+            },
+            "transport": {
+                "type": "ws",
+                "path": "/cctv13.m3u8",
+                "headers": {
+                    "Host": "129.146.77.248"
+                }
+            },
+            "security": "auto"
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Amsterdam-50.7.95.228-98661afc90095e45aa91684ec1c3ec9c",
+            "server": "promo.betust.net",
+            "server_port": 443,
+            "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+            "tls": {
+                "enabled": true,
+                "insecure": true,
+                "server_name": "127.0.0.1"
+            }
+        },
+        {
+            "type": "vless",
+            "tag": "Fujairah-95.174.68.188-61fe491adf2f148e9c2262eb59b298de",
+            "server": "95.174.68.188",
+            "server_port": 14430,
+            "uuid": "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0",
+            "transport": {
+                "type": "ws",
+                "path": "/vless",
+                "headers": {
+                    "Host": "95.174.68.188"
+                }
+            }
+        },
+        {
+            "type": "hysteria2",
+            "tag": "Amsterdam-50.7.95.228-d5b16f604729c0cdc96b3118ca1ad2ad",
+            "server": "50.7.38.243",
+            "server_port": 443,
+            "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "promo.betust.net"
+            }
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "ip_is_private": true,
+                "outbound": "direct-out"
+            },
+            {
+                "inbound": [
+                    "mixed-in"
+                ],
+                "outbound": "PROXY"
+            }
+        ]
+    }
+}
