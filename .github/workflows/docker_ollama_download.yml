@@ -74,7 +74,7 @@ jobs:
       - name: Save and compress
         if: steps.check.outputs.exists == 'false'
         run: |
-          mkdir -p "$DIST_DIR"
+          rm -rf "$DIST_DIR" && mkdir -p "$DIST_DIR"
           docker save "$IMAGE:$VERSION" | gzip -n > "$DIST_DIR/ollama-$VERSION.tar.gz"
           ls -lh "$DIST_DIR/ollama-$VERSION.tar.gz"
 
