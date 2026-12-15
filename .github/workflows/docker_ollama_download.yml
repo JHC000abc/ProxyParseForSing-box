@@ -63,35 +63,6 @@ jobs:
         if: steps.check.outputs.exists == 'false'
         run: rm -rf "$DIST_DIR"
 
-      - name: Cleanup disk space
-        if: steps.check.outputs.exists == 'false'
-        uses: ultralytics/actions/cleanup-disk@main
-
-      - name: Pull Ollama image
-        if: steps.check.outputs.exists == 'false'
-        run: docker pull "$IMAGE:$VERSION"
-
-      - name: Save and compress
-        if: steps.check.outputs.exists == 'false'
-        run: |
-          rm -rf "$DIST_DIR" && mkdir -p "$DIST_DIR"
-          docker save "$IMAGE:$VERSION" | gzip -n > "$DIST_DIR/ollama-$VERSION.tar.gz"
-          ls -lh "$DIST_DIR/ollama-$VERSION.tar.gz"
-
-      - name: Split into volumes
-        if: steps.check.outputs.exists == 'false'
-        run: |
-          cd "$DIST_DIR"
-          split -b "$SPLIT_SIZE" "ollama-$VERSION.tar.gz" "ollama-$VERSION.tar.gz.part-"
-          rm -f "ollama-$VERSION.tar.gz"
-          ls -lh "ollama-$VERSION.tar.gz.part-"*
-
-      - name: Generate checksums
-        if: steps.check.outputs.exists == 'false'
-        run: |
-          cd "$DIST_DIR"
-          sha256sum "ollama-$VERSION.tar.gz.part-"* > checksums-sha256.txt
-
       - name: Configure Git
         if: steps.check.outputs.exists == 'false'
         run: |
