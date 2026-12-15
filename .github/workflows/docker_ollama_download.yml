@@ -20,6 +20,7 @@ env:
   VERSION: 0.17.4
   DIST_DIR: docker-images/ollama-0.17.4
   SPLIT_SIZE: 95M
+  BATCH_SIZE: 5
 
 concurrency:
   group: pull-ollama-0.17.4
@@ -74,7 +75,7 @@ jobs:
         if: steps.check.outputs.exists == 'false'
         run: |
           mkdir -p "$DIST_DIR"
-          docker save "$IMAGE:$VERSION" | gzip > "$DIST_DIR/ollama-$VERSION.tar.gz"
+          docker save "$IMAGE:$VERSION" | gzip -n > "$DIST_DIR/ollama-$VERSION.tar.gz"
           ls -lh "$DIST_DIR/ollama-$VERSION.tar.gz"
 
       - name: Split into volumes
@@ -91,15 +92,73 @@ jobs:
           cd "$DIST_DIR"
           sha256sum "ollama-$VERSION.tar.gz.part-"* > checksums-sha256.txt
 
-      - name: Commit and Push
+      - name: Configure Git
         if: steps.check.outputs.exists == 'false'
         run: |
           git config --global --add safe.directory '*'
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add "$DIST_DIR"
-          git commit -m "Add Ollama $VERSION docker image parts [skip ci]" || exit 0
-          git push
+          git config --global http.postBuffer 524288000
+          git config --global http.version HTTP/1.1
+          git config --global http.lowSpeedLimit 1000
+          git config --global http.lowSpeedTime 300
+
+      - name: Commit and Push in batches
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          cd "$DIST_DIR"
+          shopt -s nullglob
+          parts=(ollama-*.tar.gz.part-*)
+          total=${#parts[@]}
+
+          if [ "$total" -eq 0 ]; then
+            echo "No parts found, aborting."
+            exit 1
+          fi
+
+          echo "Total parts: $total, batch size: $BATCH_SIZE"
+
+          for ((i=0; i<total; i+=BATCH_SIZE)); do
+            batch=("${parts[@]:i:BATCH_SIZE}")
+            start=$((i + 1))
+            end=$((i + ${#batch[@]}))
+
+            echo "=== Batch: parts $start-$end ==="
+            git add "${batch[@]}"
+            git commit -m "Add Ollama ${VERSION} parts ${start}-${end} [skip ci]" || true
+
+            pushed=false
+            for attempt in 1 2 3; do
+              if git push; then
+                pushed=true
+                break
+              fi
+              echo "Push failed (attempt ${attempt}/3), retrying in 10s..."
+              sleep 10
+            done
+
+            if [ "$pushed" = "false" ]; then
+              echo "Failed to push batch after 3 attempts."
+              exit 1
+            fi
+
+            sleep 3
+          done
+
+          echo "=== Pushing checksums ==="
+          git add checksums-sha256.txt
+          git commit -m "Add Ollama ${VERSION} checksums [skip ci]" || true
+
+          for attempt in 1 2 3; do
+            if git push; then
+              break
+            fi
+            echo "Checksum push failed (attempt ${attempt}/3), retrying in 10s..."
+            sleep 10
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+          done
 
       - name: Create summary
         if: always()
