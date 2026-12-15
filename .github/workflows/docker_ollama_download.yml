@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: '强制重新拉取（忽略已存在检查）'
+        description: 'Force re-pull even if parts exist'
         required: false
         default: false
         type: boolean
@@ -36,15 +36,76 @@ jobs:
 
       - name: Check if already stored
         id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FORCE_INPUT: ${{ inputs.force }}
         run: |
-          FORCE="${{ github.event_name == 'push' || inputs.force }}"
+          FORCE=false
+          if [ "$EVENT_NAME" = "push" ]; then
+            FORCE=true
+          fi
+          if [ "$FORCE_INPUT" = "true" ]; then
+            FORCE=true
+          fi
+
           if [ "$FORCE" = "true" ]; then
             echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "强制模式，将重新拉取。"
-          elif [ -f "${{ env.DIST_DIR }}/checksums-sha256.txt" ]; then
+            echo "force mode: will re-pull"
+          elif [ -f "$DIST_DIR/checksums-sha256.txt" ]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "已存在分卷，跳过。"
+            echo "parts already exist, skipping"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
-      ...
+
+      - name: Clean old parts
+        if: steps.check.outputs.exists == 'false'
+        run: rm -rf "$DIST_DIR"
+
+      - name: Cleanup disk space
+        if: steps.check.outputs.exists == 'false'
+        uses: ultralytics/actions/cleanup-disk@main
+
+      - name: Pull Ollama image
+        if: steps.check.outputs.exists == 'false'
+        run: docker pull "$IMAGE:$VERSION"
+
+      - name: Save and compress
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          mkdir -p "$DIST_DIR"
+          docker save "$IMAGE:$VERSION" | gzip > "$DIST_DIR/ollama-$VERSION.tar.gz"
+          ls -lh "$DIST_DIR/ollama-$VERSION.tar.gz"
+
+      - name: Split into volumes
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          cd "$DIST_DIR"
+          split -b "$SPLIT_SIZE" "ollama-$VERSION.tar.gz" "ollama-$VERSION.tar.gz.part-"
+          rm -f "ollama-$VERSION.tar.gz"
+          ls -lh "ollama-$VERSION.tar.gz.part-"*
+
+      - name: Generate checksums
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          cd "$DIST_DIR"
+          sha256sum "ollama-$VERSION.tar.gz.part-"* > checksums-sha256.txt
+
+      - name: Commit and Push
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          git config --global --add safe.directory '*'
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add "$DIST_DIR"
+          git commit -m "Add Ollama $VERSION docker image parts [skip ci]" || exit 0
+          git push
+
+      - name: Create summary
+        if: always()
+        run: |
+          echo "### Ollama $VERSION" >> "$GITHUB_STEP_SUMMARY"
+          if [ -d "$DIST_DIR" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            ls -lh "$DIST_DIR" >> "$GITHUB_STEP_SUMMARY"
+          fi
