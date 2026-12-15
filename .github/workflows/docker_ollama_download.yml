@@ -1,0 +1,48 @@
+name: Pull Ollama and Upload to Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  IMAGE: ollama/ollama
+  VERSION: 0.17.4
+  DIST_DIR: dist/ollama-${{ github.run_number }}  # 或用固定目录
+
+jobs:
+  pull-and-split:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cleanup disk space
+        uses: ultralytics/actions/cleanup-disk@main
+
+      - name: Pull Ollama image
+        run: docker pull ${{ env.IMAGE }}:${{ env.VERSION }}
+
+      - name: Save and compress (streaming)
+        run: |
+          mkdir -p "${{ env.DIST_DIR }}"
+          docker save ${{ env.IMAGE }}:${{ env.VERSION }} | gzip > "${{ env.DIST_DIR }}/ollama-${{ env.VERSION }}.tar.gz"
+          ls -lh "${{ env.DIST_DIR }}/ollama-${{ env.VERSION }}.tar.gz"
+
+      - name: Split into volumes
+        run: |
+          cd "${{ env.DIST_DIR }}"
+          split -b 1900M ollama-${{ env.VERSION }}.tar.gz ollama-${{ env.VERSION }}.tar.gz.part-
+          ls -lh ollama-${{ env.VERSION }}.tar.gz.part-*
+
+      - name: Generate checksums
+        run: |
+          cd "${{ env.DIST_DIR }}"
+          sha256sum ollama-${{ env.VERSION }}.tar.gz.part-* > checksums-sha256.txt
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ollama-${{ env.VERSION }}
+          name: Ollama ${{ env.VERSION }} Docker Image
+          files: |
+            ${{ env.DIST_DIR }}/ollama-${{ env.VERSION }}.tar.gz.part-*
+            ${{ env.DIST_DIR }}/checksums-sha256.txt
