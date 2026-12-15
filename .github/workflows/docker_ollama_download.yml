@@ -1,7 +1,7 @@
-name: Pull Ollama and Upload to Release
+name: Pull Ollama and Store to Repo
 
 on:
-  workflow_dispatch:
+  workflow_dispatch:   # 只在初次上传时手动触发
 
 permissions:
   contents: write
@@ -9,28 +9,38 @@ permissions:
 env:
   IMAGE: ollama/ollama
   VERSION: 0.17.4
-  DIST_DIR: dist/ollama-${{ github.run_number }}  # 或用固定目录
+  DIST_DIR: docker-images/ollama-0.17.4   # 指定存储目录
+  SPLIT_SIZE: 95M                          # 必须 < 100MB（GitHub 单文件 push 上限）
 
 jobs:
-  pull-and-split:
+  pull-and-store:
     runs-on: ubuntu-latest
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: Asia/Shanghai
+
     steps:
       - name: Cleanup disk space
         uses: ultralytics/actions/cleanup-disk@main
 
+      - uses: actions/checkout@v4
+
       - name: Pull Ollama image
         run: docker pull ${{ env.IMAGE }}:${{ env.VERSION }}
 
-      - name: Save and compress (streaming)
+      - name: Save and compress into DIST_DIR
         run: |
           mkdir -p "${{ env.DIST_DIR }}"
-          docker save ${{ env.IMAGE }}:${{ env.VERSION }} | gzip > "${{ env.DIST_DIR }}/ollama-${{ env.VERSION }}.tar.gz"
+          docker save ${{ env.IMAGE }}:${{ env.VERSION }} \
+            | gzip > "${{ env.DIST_DIR }}/ollama-${{ env.VERSION }}.tar.gz"
           ls -lh "${{ env.DIST_DIR }}/ollama-${{ env.VERSION }}.tar.gz"
 
-      - name: Split into volumes
+      - name: Split into volumes and remove raw archive
         run: |
           cd "${{ env.DIST_DIR }}"
-          split -b 1900M ollama-${{ env.VERSION }}.tar.gz ollama-${{ env.VERSION }}.tar.gz.part-
+          split -b ${{ env.SPLIT_SIZE }} ollama-${{ env.VERSION }}.tar.gz \
+            ollama-${{ env.VERSION }}.tar.gz.part-
+          rm -f ollama-${{ env.VERSION }}.tar.gz   # 原始大文件不提交，避免超 100MB
           ls -lh ollama-${{ env.VERSION }}.tar.gz.part-*
 
       - name: Generate checksums
@@ -38,11 +48,19 @@ jobs:
           cd "${{ env.DIST_DIR }}"
           sha256sum ollama-${{ env.VERSION }}.tar.gz.part-* > checksums-sha256.txt
 
-      - name: Upload to GitHub Release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ollama-${{ env.VERSION }}
-          name: Ollama ${{ env.VERSION }} Docker Image
-          files: |
-            ${{ env.DIST_DIR }}/ollama-${{ env.VERSION }}.tar.gz.part-*
-            ${{ env.DIST_DIR }}/checksums-sha256.txt
+      - name: Commit and Push
+        run: |
+          git config --global --add safe.directory '*'
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add "${{ env.DIST_DIR }}"
+          git commit -m "Add Ollama ${{ env.VERSION }} docker image parts [skip ci]" || exit 0
+          git push
+
+      - name: Create summary
+        run: |
+          echo "### 🎉 Ollama ${{ env.VERSION }} Stored" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Directory**: \`${{ env.DIST_DIR }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          ls -lh "${{ env.DIST_DIR }}" >> $GITHUB_STEP_SUMMARY
