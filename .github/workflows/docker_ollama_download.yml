@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   pull-and-store:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-20.04
     env:
       DEBIAN_FRONTEND: noninteractive
       TZ: Asia/Shanghai
@@ -62,7 +62,7 @@ jobs:
       - name: Clean old parts
         if: steps.check.outputs.exists == 'false'
         run: rm -rf "$DIST_DIR"
-
+        
       - name: Configure Git
         if: steps.check.outputs.exists == 'false'
         run: |
